@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="auth-shell">
+  <div class="auth-wrap">
+    <aside class="card auth-side">
+      <span class="eyebrow">New analyst onboarding</span>
+      <h2>Crear una cuenta operativa.</h2>
+      <p>Registra un nuevo analista para habilitar acceso real al dashboard, incidentes, perfil y gestion completa del sistema.</p>
+      <div class="auth-highlights">
+        <div class="auth-highlight"><strong>Gestion de incidentes</strong><p class="meta">La cuenta creada podra administrar los incidentes propios y dar seguimiento a sus casos registrados.</p></div>
+        <div class="auth-highlight"><strong>Dashboard dinamico</strong><p class="meta">Cada nuevo usuario obtiene acceso a metricas operativas y actividad reciente basada en datos reales.</p></div>
+        <div class="auth-highlight"><strong>Perfil del analista</strong><p class="meta">El nombre y correo del registro alimentan automaticamente el perfil profesional dentro de CyberWatch.</p></div>
+      </div>
+    </aside>
+    <article class="card auth-card">
+      <div class="panel-head">
+        <div><span class="eyebrow">Registro</span><h3>Crear usuario</h3><p>Completa los datos del nuevo analista.</p></div>
+      </div>
+      <form class="timeline" method="post" action="/register">
+        <div class="grid2">
+          <label class="field"><span class="label">Nombre completo</span><input class="input" type="text" name="full_name" value="{{ values.full_name or '' }}" required></label>
+          <label class="field"><span class="label">Usuario</span><input class="input" type="text" name="username" value="{{ values.username or '' }}" required></label>
+        </div>
+        <div class="grid2">
+          <label class="field"><span class="label">Correo</span><input class="input" type="email" name="email" value="{{ values.email or '' }}" required></label>
+          <label class="field"><span class="label">Contrasena</span><input class="input" type="password" name="password" required></label>
+        </div>
+        <div class="grid2">
+          <label class="field"><span class="label">Confirmar contrasena</span><input class="input" type="password" name="confirm_password" required></label>
+          <div class="field">
+            <span class="label">Regla de usuario</span>
+            <div class="helper-box">Solo letras, numeros, punto y guion bajo</div>
+          </div>
+        </div>
+        {% if error %}<p class="form-error">{{ error }}</p>{% endif %}
+        <button class="btn primary" type="submit">Registrarse</button>
+        <div class="panel-head"><span class="meta">Ya tienes acceso?</span><a class="muted" href="/login">Volver al login</a></div>
+      </form>
+    </article>
+  </div>
+</section>
+{% endblock %}

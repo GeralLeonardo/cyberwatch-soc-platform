@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="profile-grid">
+  <article class="card profilecard">
+    <div class="profile-head">
+      <div class="avatar">{{ initials }}</div>
+      <div><span class="eyebrow">Analyst profile</span><h2>{{ current_user.full_name }}</h2><p>Perfil real del usuario autenticado en la plataforma.</p></div>
+    </div>
+    <div class="profile-meta">
+      <div class="profile-row"><span class="muted">Usuario</span><strong>{{ current_user.username }}</strong></div>
+      <div class="profile-row"><span class="muted">Correo</span><strong>{{ current_user.email }}</strong></div>
+      <div class="profile-row"><span class="muted">Rol</span><strong>{{ current_user.role }}</strong></div>
+      <div class="profile-row"><span class="muted">Cuenta creada</span><strong>{{ current_user.created_at.replace('T', ' ') }}</strong></div>
+      <div class="profile-row"><span class="muted">Estado</span><strong>Sesion activa</strong></div>
+    </div>
+    <div class="profile-stats">
+      <div class="profile-stat"><span>Casos creados</span><strong>{{ profile_stats.total }}</strong></div>
+      <div class="profile-stat"><span>Casos activos</span><strong>{{ profile_stats.active }}</strong></div>
+      <div class="profile-stat"><span>Casos resueltos</span><strong>{{ profile_stats.resolved }}</strong></div>
+    </div>
+  </article>
+
+  <article class="card profilecard">
+    <div class="panel-head"><div><span class="eyebrow">Professional summary</span><h3>Datos dinamicos del usuario</h3></div><a class="btn secondary" href="/dashboard">Volver al dashboard</a></div>
+    <p>La informacion mostrada aqui se obtiene directamente de la cuenta registrada y de las estadisticas reales asociadas a sus incidentes.</p>
+    <div class="timeline">
+      <div class="activity-item"><strong>Identidad operativa</strong><p>{{ current_user.full_name }} se autentico con el correo {{ current_user.email }}.</p></div>
+      <div class="activity-item"><strong>Rendimiento personal</strong><p>{{ profile_stats.total }} incidentes creados desde esta cuenta, con {{ profile_stats.resolved }} resueltos.</p></div>
+      <div class="activity-item"><strong>Integracion futura</strong><p>Este modulo ya esta listo para extenderse con avatar real, preferencias y configuracion adicional.</p></div>
+    </div>
+  </article>
+</div>
+{% endblock %}

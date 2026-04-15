@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="form-grid">
+  <article class="card formcard">
+    <div class="panel-head">
+      <div><span class="eyebrow">Case editor</span><h2>{{ "Editar incidente" if mode == "edit" else "Crear incidente" }}</h2><p>Completa los datos del caso para guardarlo en la plataforma.</p></div>
+      <span class="pill {{ 'active' if mode == 'edit' else 'pending' }}">{{ "Edicion" if mode == "edit" else "Nuevo" }}</span>
+    </div>
+
+    <form class="timeline" method="post" action="{{ form_action }}">
+      <label class="field"><span class="label">Titulo</span><input class="input" type="text" name="title" value="{{ values.title or '' }}" required></label>
+      <label class="field"><span class="label">Descripcion</span><textarea class="textarea" name="description" required>{{ values.description or '' }}</textarea></label>
+      <div class="grid2">
+        <label class="field"><span class="label">Categoria</span><select class="select" name="category">{% for item in categories %}<option value="{{ item }}" {% if values.category == item %}selected{% endif %}>{{ item }}</option>{% endfor %}</select></label>
+        <label class="field"><span class="label">Severidad</span><select class="select" name="severity">{% for item in severities %}<option value="{{ item }}" {% if values.severity == item %}selected{% endif %}>{{ item }}</option>{% endfor %}</select></label>
+      </div>
+      <div class="grid2">
+        <label class="field"><span class="label">Estado</span><select class="select" name="status">{% for item in statuses %}<option value="{{ item }}" {% if values.status == item %}selected{% endif %}>{{ item }}</option>{% endfor %}</select></label>
+        <label class="field"><span class="label">Fecha</span><input class="input" type="date" name="event_date" value="{{ values.event_date or '' }}" required></label>
+      </div>
+      <label class="field"><span class="label">Observaciones</span><textarea class="textarea" name="notes">{{ values.notes or '' }}</textarea></label>
+      {% if error %}<p class="form-error">{{ error }}</p>{% endif %}
+      <div class="hero-actions">
+        <button class="btn primary" type="submit">{{ "Guardar cambios" if mode == "edit" else "Guardar incidente" }}</button>
+        <a class="btn secondary" href="/incidents">Cancelar</a>
+      </div>
+    </form>
+  </article>
+
+  <aside class="card formcard">
+    <span class="eyebrow">Reference panel</span>
+    <h3>Contexto del caso</h3>
+    <p class="muted">Los datos enviados desde este formulario se almacenan en la base de datos y se reflejan automaticamente en dashboard e incidentes.</p>
+    <div class="timeline">
+      <div class="activity-item"><strong>Usuario autenticado</strong><p>{{ current_user.full_name }} registrara el incidente como responsable inicial.</p></div>
+      <div class="activity-item"><strong>Persistencia</strong><p>Los cambios quedaran disponibles para consulta, filtros, edicion y eliminacion posterior.</p></div>
+      <div class="activity-item"><strong>Impacto en metricas</strong><p>El dashboard se actualiza segun la severidad y el estado del caso guardado.</p></div>
+      {% if incident %}
+        <div class="activity-item"><strong>Caso actual</strong><p>{{ incident.case_code }} creado el {{ incident.created_at.replace('T', ' ') }}</p></div>
+      {% endif %}
+    </div>
+  </aside>
+</div>
+{% endblock %}

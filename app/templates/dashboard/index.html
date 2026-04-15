@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="dashboard">
+  <aside class="card sidebar">
+    <div class="brand"><div class="mark"></div><div><strong>Mission Control</strong><span>Vista del analista</span></div></div>
+    <div class="divider"></div>
+    <nav class="menu">
+      <a class="active" href="/dashboard"><span>Resumen SOC</span><small>24/7</small></a>
+      <a href="/incidents"><span>Incidentes</span><small>{{ stats.total }}</small></a>
+      <a href="/incidents/create"><span>Crear caso</span><small>New</small></a>
+      <a href="/profile"><span>Perfil</span><small>{{ current_user.role }}</small></a>
+    </nav>
+    <div class="divider"></div>
+    <div class="list">
+      <div class="mini"><span class="label">Operador activo</span><strong>{{ current_user.full_name }}</strong><p>{{ current_user.role }} con acceso autenticado y sesion vigente.</p></div>
+      <div class="mini"><span class="label">Resumen personal</span><strong>{{ personal.total }} casos creados</strong><p>{{ personal.active }} activos y {{ personal.resolved }} resueltos en tu historial.</p></div>
+    </div>
+  </aside>
+
+  <div class="stack">
+    <section class="card dash-hero">
+      <div>
+        <span class="eyebrow">SOC Dashboard</span>
+        <h2>Centro visual de monitoreo y respuesta.</h2>
+        <p class="muted">Las metricas del panel se alimentan de la base de datos real de incidentes y del usuario autenticado en sesion.</p>
+        <div class="hero-actions">
+          <a class="btn primary" href="/incidents">Ver incidentes</a>
+          <a class="btn secondary" href="/incidents/create">Crear incidente</a>
+        </div>
+      </div>
+      <div class="signal">
+        <div class="signal-top">
+          <div><span class="label">Estado del sistema</span><strong>Monitoreo estable</strong></div>
+          <span class="pill live">Data real</span>
+        </div>
+        <div class="wave"></div>
+        <div class="statrow muted"><span>{{ stats.pending }} casos abiertos</span><span>{{ stats.resolved }} resueltos</span></div>
+      </div>
+    </section>
+
+    <div class="dash-metrics">
+      <article class="metric"><span>Total de incidentes</span><strong>{{ stats.total }}</strong></article>
+      <article class="metric"><span>Incidentes criticos</span><strong>{{ stats.critical }}</strong></article>
+      <article class="metric"><span>Pendientes</span><strong>{{ stats.pending }}</strong></article>
+      <article class="metric"><span>Resueltos</span><strong>{{ stats.resolved }}</strong></article>
+    </div>
+
+    <div class="dash-grid">
+      <article class="card tablecard">
+        <div class="panel-head"><div><span class="label">Incidentes recientes</span><h3>Actividad prioritaria</h3></div><a class="btn ghost" href="/incidents">Abrir modulo</a></div>
+        <div class="table-shell">
+          <table>
+            <thead><tr><th>ID</th><th>Incidente</th><th>Severidad</th><th>Estado</th><th>Analista</th></tr></thead>
+            <tbody>
+              {% for incident in stats.recent %}
+                <tr>
+                  <td>{{ incident.case_code }}</td>
+                  <td>{{ incident.title }}</td>
+                  <td><span class="pill sev {{ incident.severity|lower }}">{{ incident.severity }}</span></td>
+                  <td><span class="pill {{ 'resolved' if incident.status == 'Resuelto' else 'active' if incident.status in ['En analisis', 'Contencion'] else 'pending' }}">{{ incident.status }}</span></td>
+                  <td>{{ incident.analyst_name }}</td>
+                </tr>
+              {% else %}
+                <tr><td colspan="5" class="empty">Todavia no hay incidentes registrados.</td></tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <article class="card activity">
+        <div class="panel-head"><div><span class="label">Actividad reciente</span><h3>Linea de tiempo operacional</h3></div><span class="pill active">Live</span></div>
+        <div class="timeline">
+          {% for incident in stats.recent %}
+            <div class="activity-item">
+              <strong>{{ incident.case_code }} - {{ incident.title }}</strong>
+              <p>{{ incident.status }} - {{ incident.category }} - Actualizado {{ incident.updated_at.replace('T', ' ') }}</p>
+            </div>
+          {% else %}
+            <div class="activity-item"><strong>Sin actividad</strong><p>Crea el primer incidente para activar el flujo del sistema.</p></div>
+          {% endfor %}
+        </div>
+      </article>
+    </div>
+  </div>
+</div>
+{% endblock %}

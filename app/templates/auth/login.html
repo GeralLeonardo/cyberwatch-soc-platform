@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="auth-shell">
+  <div class="auth-wrap">
+    <aside class="card auth-side">
+      <span class="eyebrow">Secure analyst access</span>
+      <h2>Acceso protegido al centro de operaciones.</h2>
+      <p>Inicia sesion para consultar metricas reales, administrar incidentes y acceder al perfil operativo del analista.</p>
+      <div class="auth-highlights">
+        <div class="auth-highlight"><strong>Gestion de incidentes</strong><p class="meta">Registra, consulta, filtra, edita y elimina incidentes de seguridad desde un flujo centralizado.</p></div>
+        <div class="auth-highlight"><strong>Dashboard dinamico</strong><p class="meta">Visualiza metricas reales, incidentes recientes y actividad operativa conectada a la base de datos.</p></div>
+        <div class="auth-highlight"><strong>Perfil del analista</strong><p class="meta">Cada usuario autenticado ve su informacion real, su rol y sus estadisticas personales dentro de la plataforma.</p></div>
+      </div>
+    </aside>
+    <article class="card auth-card">
+      <div class="panel-head">
+        <div><span class="eyebrow">Login</span><h3>Iniciar sesion</h3><p>Accede con tu correo o tu nombre de usuario.</p></div>
+      </div>
+      <form class="timeline" method="post" action="/login">
+        <label class="field"><span class="label">Correo o usuario</span><input class="input" type="text" name="login" value="{{ values.login or '' }}" required></label>
+        <label class="field"><span class="label">Contrasena</span><input class="input" type="password" name="password" required></label>
+        {% if error %}<p class="form-error">{{ error }}</p>{% endif %}
+        <button class="btn primary" type="submit">Iniciar sesion</button>
+        <div class="panel-head"><span class="meta">Aun no tienes cuenta?</span><a class="muted" href="/register">Registrate aqui</a></div>
+      </form>
+    </article>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ page_title or "CyberWatch SOC Platform" }}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <a class="brand" href="/">
+        <div class="mark"></div>
+        <div>
+          <strong>CyberWatch SOC Platform</strong>
+          <span>Command Center Interface</span>
+        </div>
+      </a>
+      <nav class="nav" aria-label="Navegacion principal">
+        <a class="{{ 'active' if active_page == 'inicio' else '' }}" href="/">Inicio</a>
+        {% if current_user %}
+          <a class="{{ 'active' if active_page == 'dashboard' else '' }}" href="/dashboard">Dashboard</a>
+          <a class="{{ 'active' if active_page == 'incidents' else '' }}" href="/incidents">Incidentes</a>
+          <a class="{{ 'active' if active_page == 'create_incident' else '' }}" href="/incidents/create">Crear incidente</a>
+          <a class="{{ 'active' if active_page == 'profile' else '' }}" href="/profile">Perfil</a>
+        {% else %}
+          <a class="{{ 'active' if active_page == 'login' else '' }}" href="/login">Login</a>
+          <a class="{{ 'active' if active_page == 'register' else '' }}" href="/register">Registro</a>
+        {% endif %}
+      </nav>
+      <div class="actions">
+        {% if current_user %}
+          <span class="user-chip">{{ current_user.full_name }}</span>
+          <a class="btn ghost" href="/logout">Cerrar sesion</a>
+        {% else %}
+          <a class="btn ghost" href="/login">Iniciar sesion</a>
+          <a class="btn primary" href="/register">Registrarse</a>
+        {% endif %}
+      </div>
+    </header>
+
+    {% if flash %}
+      <div class="flash {{ flash.category }}">{{ flash.message }}</div>
+    {% endif %}
+
+    <main>
+      {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer">CyberWatch SOC Platform - Plataforma funcional de monitoreo y gestion de incidentes</footer>
+  </div>
+</body>
+</html>

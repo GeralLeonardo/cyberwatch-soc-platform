@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block content %}
+<article class="card tablecard">
+  <div class="panel-head">
+    <div><span class="eyebrow">Incident module</span><h2>Gestion funcional de incidentes</h2><p>Busca, filtra y administra los incidentes registrados en la base de datos.</p></div>
+    <div class="toolrow"><a class="btn secondary" href="/dashboard">Volver al dashboard</a><a class="btn primary" href="/incidents/create">Crear incidente</a></div>
+  </div>
+
+  <form class="filters" method="get" action="/incidents">
+    <input class="input" type="text" name="q" value="{{ filters.q }}" placeholder="Buscar por titulo, ID o categoria">
+    <select class="select" name="severity">
+      <option value="">Severidad</option>
+      {% for item in severities %}
+        <option value="{{ item }}" {% if filters.severity == item %}selected{% endif %}>{{ item }}</option>
+      {% endfor %}
+    </select>
+    <select class="select" name="status">
+      <option value="">Estado</option>
+      {% for item in statuses %}
+        <option value="{{ item }}" {% if filters.status == item %}selected{% endif %}>{{ item }}</option>
+      {% endfor %}
+    </select>
+    <select class="select" name="category">
+      <option value="">Categoria</option>
+      {% for item in categories %}
+        <option value="{{ item }}" {% if filters.category == item %}selected{% endif %}>{{ item }}</option>
+      {% endfor %}
+    </select>
+    <button class="btn ghost" type="submit">Filtrar</button>
+  </form>
+
+  <div class="incident-list">
+    {% for incident in incidents %}
+      <article class="incident">
+        <div>
+          <strong>{{ incident.case_code }} - {{ incident.title }}</strong>
+          <p>{{ incident.description }}</p>
+          <div class="incident-meta">
+            <span class="pill sev {{ incident.severity|lower }}">{{ incident.severity }}</span>
+            <span class="pill {{ 'resolved' if incident.status == 'Resuelto' else 'active' if incident.status in ['En analisis', 'Contencion'] else 'pending' }}">{{ incident.status }}</span>
+            <span class="tag">{{ incident.category }}</span>
+            <span class="tag">{{ incident.event_date }}</span>
+          </div>
+        </div>
+        <div>
+          <span class="label">Responsable</span>
+          <strong>{{ incident.analyst_name }}</strong>
+          <p>{{ incident.notes or "Sin observaciones adicionales." }}</p>
+        </div>
+        <div class="incident-actions">
+          {% if incident.created_by == current_user.id %}
+            <a class="btn secondary" href="/incidents/{{ incident.id }}/edit">Editar</a>
+            <form method="post" action="/incidents/{{ incident.id }}/delete" onsubmit="return confirm('Deseas eliminar este incidente?');">
+              <button class="btn ghost" type="submit">Eliminar</button>
+            </form>
+          {% else %}
+            <span class="tag">Solo lectura</span>
+          {% endif %}
+        </div>
+      </article>
+    {% else %}
+      <article class="incident">
+        <div>
+          <strong>Sin resultados</strong>
+          <p>No se encontraron incidentes con los filtros actuales.</p>
+        </div>
+      </article>
+    {% endfor %}
+  </div>
+</article>
+{% endblock %}

@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero-page">
+  <div class="hero">
+    <article class="card hero-main">
+      <span class="eyebrow">SOC Dashboard Experience</span>
+      <h1>Vigilancia profesional para incidentes de seguridad.</h1>
+      <p>CyberWatch SOC Platform ahora combina la identidad visual premium con autenticacion real, persistencia en base de datos y gestion funcional de incidentes.</p>
+      <div class="hero-actions">
+        {% if current_user %}
+          <a class="btn primary" href="/dashboard">Ir al dashboard</a>
+          <a class="btn secondary" href="/incidents/create">Crear incidente</a>
+        {% else %}
+          <a class="btn primary" href="/login">Iniciar sesion</a>
+          <a class="btn secondary" href="/register">Registrarse</a>
+        {% endif %}
+      </div>
+      <div class="chips">
+        <div class="stat"><span>Usuarios registrados</span><strong>{{ totals.users }}</strong></div>
+        <div class="stat"><span>Incidentes activos</span><strong>{{ totals.pending }}</strong></div>
+        <div class="stat"><span>Casos resueltos</span><strong>{{ totals.resolved }}</strong></div>
+      </div>
+    </article>
+    <div class="card hero-side">
+      <div class="signal">
+        <div class="signal-top">
+          <div><span class="label">Estado operativo</span><strong>Plataforma funcional</strong></div>
+          <span class="pill live">SQLite online</span>
+        </div>
+        <div class="wave"></div>
+        <div class="statrow muted"><span>Autenticacion protegida</span><span>CRUD de incidentes activo</span></div>
+      </div>
+      <div class="mini">
+        <div class="panel-head">
+          <div><span class="label">Modulos activos</span><h3>Centro operativo real</h3></div>
+          <span class="pill active">SOC online</span>
+        </div>
+        <p>Registro, login, dashboard dinamico, incidentes con filtros, formulario de casos y perfil conectado al usuario autenticado.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="modules">
+    <article class="module"><div class="icon">01</div><h3>Autenticacion real</h3><p>Los accesos al dashboard, incidentes, perfil y creacion de casos requieren inicio de sesion obligatorio.</p></article>
+    <article class="module"><div class="icon">02</div><h3>Incidentes persistentes</h3><p>Cada caso se guarda en SQLite y puede consultarse, filtrarse, editarse y eliminarse desde el sistema.</p></article>
+    <article class="module"><div class="icon">03</div><h3>Datos dinamicos</h3><p>Las metricas del dashboard y el perfil del usuario se calculan con informacion real del sistema.</p></article>
+  </div>
+</section>
+{% endblock %}
